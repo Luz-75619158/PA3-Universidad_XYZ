@@ -1,0 +1,345 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1796256331770
+  modified: 1796256331770
+  description: ""
+collection:
+  - name: UniversidadXYZ
+    meta:
+      id: fld_3fb561e5ac0243c4946b3ac591a27194
+      created: 1796257317764
+      modified: 1796257317764
+      sortKey: -1796257317764
+      description: ""
+    children:
+      - name: Cursos
+        meta:
+          id: fld_ebb259b511ad4c8eab5839252d03f300
+          created: 1796257330570
+          modified: 1796257330570
+          sortKey: -1796257330571
+          description: ""
+        children:
+          - url: http://localhost:8000/api/v1/cursos
+            name: Registrar curso (POST) → espera 201 Created
+            meta:
+              id: req_ee7dfbb7adc94f27970babfa0bd0b890
+              created: 1796256385481
+              modified: 1796257365299
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339805.875
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"codigo": "SIS-301",
+                	"nombre": "Arquitectura de Software",
+                	"creditos": 4,
+                	"docente": "Dr. Carlos Mendoza Villa"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos
+            name: Listar cursos (GET) → espera 200 OK - TODOS
+            meta:
+              id: req_1a28f64dabab4e118c965cb4fa6c9a98
+              created: 1796256836224
+              modified: 1796257362919
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339802.75
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos
+            name: Listar cursos (GET) → espera 200 OK - DOCENTE
+            meta:
+              id: req_c626298e638c434ca2f3c68aa6652b22
+              created: 1796256885839
+              modified: 1796257360176
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339796.5
+            method: GET
+            parameters:
+              - name: docente
+                value: Mendoza
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos
+            name: Listar cursos (GET) → espera 200 OK - BUSQUEDA GENERAL
+            meta:
+              id: req_42c1867bb88a4cd7bb3a0f507edbddb4
+              created: 1796256915120
+              modified: 1796257347302
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339784
+            method: GET
+            parameters:
+              - name: search
+                value: Arquitectura
+                disabled: false
+              - name: limit
+                value: "10"
+                disabled: false
+              - name: offset
+                value: "0"
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos/1
+            name: Consultar curso por ID (GET) → espera 200 OK
+            meta:
+              id: req_5dae3a0377464fc293e52fb2522c0948
+              created: 1796256944464
+              modified: 1796257344911
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339759
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos/1
+            name: Actualizar curso (PUT) → espera 200 OK
+            meta:
+              id: req_ae0bd1705fed461b9f0a7129acb5e480
+              created: 1796256999725
+              modified: 1796257342400
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339709
+            method: PUT
+            body:
+              mimeType: application/json
+              text: '{"creditos": 5, "docente": "Mg. Ana María Torres"}'
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/cursos/1
+            name: Eliminar curso (DELETE) → espera 204 No Content
+            meta:
+              id: req_baaf79abb5cc4e7a8c7f79a9f490b3c4
+              created: 1796257063817
+              modified: 1796257339915
+              isPrivate: false
+              description: ""
+              sortKey: -1796257339809
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Estudiantes
+        meta:
+          id: fld_7fca4384598740c19dd5c1b9841b1509
+          created: 1796257506292
+          modified: 1796257506292
+          sortKey: -1796257506292
+          description: ""
+        children:
+          - url: http://localhost:8000/api/v1/estudiantes
+            name: Registrar estudiante (POST) → espera 201 Created
+            meta:
+              id: req_97ba2dc7e50242dd97d56cfda818d986
+              created: 1796257520834
+              modified: 1796257538860
+              isPrivate: false
+              description: ""
+              sortKey: -1796257520834
+            method: POST
+            body:
+              mimeType: application/json
+              text: '{"codigo": "EST-2026-010", "nombres": "Lucía Fernanda", "apellidos":
+                "Quispe Mendoza", "correo": "lucia.quispe@utxyz.edu.pe",
+                "carrera": "Ingeniería de Sistemas"}'
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes
+            name: Listar estudiantes (GET) → espera 200 OK - TODOS
+            meta:
+              id: req_f0fe97812e48416ca01bc157256b7302
+              created: 1796257601536
+              modified: 1796257622861
+              isPrivate: false
+              description: ""
+              sortKey: -1796257601536
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes
+            name: Listar estudiantes (GET) → espera 200 OK - CARRERA
+            meta:
+              id: req_d85082e334e14119b05e5562c4cc77e6
+              created: 1796257662405
+              modified: 1796257694905
+              isPrivate: false
+              description: ""
+              sortKey: -1796257662405
+            method: GET
+            parameters:
+              - name: carrera
+                value: Ingeniería de Sistemas
+                disabled: false
+              - name: limit
+                value: "10"
+                disabled: false
+              - name: offset
+                value: "0"
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes
+            name: Listar estudiantes (GET) → espera 200 OK - GENERAL
+            meta:
+              id: req_cebb4660fa554eec92bef0695e7caab2
+              created: 1796257735427
+              modified: 1796257754170
+              isPrivate: false
+              description: ""
+              sortKey: -1796257735427
+            method: GET
+            parameters:
+              - name: search
+                value: Quispe
+                disabled: false
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes/1
+            name: Consultar estudiante por ID (GET) → espera 200 OK
+            meta:
+              id: req_8f61a0572648409094ea6c229835491c
+              created: 1796257802348
+              modified: 1796257831699
+              isPrivate: false
+              description: ""
+              sortKey: -1796257802348
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes/1
+            name: Actualizar estudiante (PUT) → espera 200 OK
+            meta:
+              id: req_2a0d44a753bb4560bf83551bf5976092
+              created: 1796257920932
+              modified: 1796257938196
+              isPrivate: false
+              description: ""
+              sortKey: -1796257920932
+            method: PUT
+            body:
+              mimeType: application/json
+              text: '{"carrera": "Ingeniería de Software"}'
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/api/v1/estudiantes/1
+            name: Eliminar estudiante (DELETE) → espera 204 No Content
+            meta:
+              id: req_ff8f8110ab5f4f62927159fe58de53af
+              created: 1796257960960
+              modified: 1796257987984
+              isPrivate: false
+              description: ""
+              sortKey: -1796257960960
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
