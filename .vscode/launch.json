@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API Gateway (8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["gateway_api.main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/api_gateway",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Microservicio Estudiantes (8001)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["estudiantes_api.main:app", "--reload", "--port", "8001"],
+      "cwd": "${workspaceFolder}/estudiantes_service",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Microservicio Cursos (8002)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["cursos_api.main:app", "--reload", "--port", "8002"],
+      "cwd": "${workspaceFolder}/cursos_service",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Iniciar Todos los Microservicios",
+      "configurations": [
+        "Microservicio Estudiantes (8001)",
+        "Microservicio Cursos (8002)",
+        "API Gateway (8000)"
+      ]
+    }
+  ]
+}
