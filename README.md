@@ -53,12 +53,3 @@ Al iniciar, PostgreSQL ejecuta automáticamente `estudiantes_service/db/init.sql
 * Estudiantes: `http://localhost:8001/docs`
 * Cursos: `http://localhost:8002/docs`
 * API Gateway: `http://localhost:8000/docs`
-
-## Flujo sugerido en GitHub (grupo de 3 integrantes)
-
-1. Crear ramas por integrante desde `develop`:
-   * Integrante 1: `feature/estudiantes-service`
-   * Integrante 2: `feature/cursos-service`
-   * Integrante 3: `feature/api-gateway-y-docs`
-2. Realizar commits descriptivos (ej. `feat(estudiantes): agrega endpoint POST y validación de correo`).
-3. Abrir **Pull Requests** hacia `develop` y luego hacia `main` con revisión cruzada entre compañeros.
