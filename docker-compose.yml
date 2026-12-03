@@ -1,0 +1,87 @@
+services:
+  db-estudiantes:
+    image: postgres:16-alpine
+    container_name: utxyz-db-estudiantes
+    environment:
+      POSTGRES_DB: db_estudiantes
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_estudiantes
+    ports:
+      - "5433:5432"
+    volumes:
+      - estudiantes_pgdata:/var/lib/postgresql/data
+      - ./estudiantes_service/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d db_estudiantes"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db-cursos:
+    image: postgres:16-alpine
+    container_name: utxyz-db-cursos
+    environment:
+      POSTGRES_DB: db_cursos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_cursos
+    ports:
+      - "5434:5432"
+    volumes:
+      - cursos_pgdata:/var/lib/postgresql/data
+      - ./cursos_service/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d db_cursos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  estudiantes-service:
+    build:
+      context: ./estudiantes_service
+    container_name: utxyz-estudiantes-service
+    environment:
+      ESTUDIANTES_DB_ENGINE: postgres
+      ESTUDIANTES_DB_HOST: db-estudiantes
+      ESTUDIANTES_DB_PORT: 5432
+      ESTUDIANTES_DB_NAME: db_estudiantes
+      ESTUDIANTES_DB_USER: postgres
+      ESTUDIANTES_DB_PASSWORD: postgres_estudiantes
+    ports:
+      - "8001:8001"
+    depends_on:
+      db-estudiantes:
+        condition: service_healthy
+
+  cursos-service:
+    build:
+      context: ./cursos_service
+    container_name: utxyz-cursos-service
+    environment:
+      CURSOS_DB_ENGINE: postgres
+      CURSOS_DB_HOST: db-cursos
+      CURSOS_DB_PORT: 5432
+      CURSOS_DB_NAME: db_cursos
+      CURSOS_DB_USER: postgres
+      CURSOS_DB_PASSWORD: postgres_cursos
+    ports:
+      - "8002:8002"
+    depends_on:
+      db-cursos:
+        condition: service_healthy
+
+  api-gateway:
+    build:
+      context: ./api_gateway
+    container_name: utxyz-api-gateway
+    environment:
+      GATEWAY_ESTUDIANTES_SERVICE_URL: http://estudiantes-service:8001
+      GATEWAY_CURSOS_SERVICE_URL: http://cursos-service:8002
+    ports:
+      - "8000:8000"
+    depends_on:
+      - estudiantes-service
+      - cursos-service
+
+volumes:
+  estudiantes_pgdata:
+  cursos_pgdata:
