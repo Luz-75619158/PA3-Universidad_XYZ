@@ -53,3 +53,40 @@ Al iniciar, PostgreSQL ejecuta automáticamente `estudiantes_service/db/init.sql
 * Estudiantes: `http://localhost:8001/docs`
 * Cursos: `http://localhost:8002/docs`
 * API Gateway: `http://localhost:8000/docs`
+
+## Documentación Técnica
+
+Consulta el [Documento Técnico completo](docs/DOCUMENTO_TECNICO.md) con el detalle de:
+
+* [Arquitectura de Software y Microservicios](docs/DOCUMENTO_TECNICO.md#1-arquitectura-de-software-y-microservicios)
+* [Modelo de Datos y Programación SQL (Índices y Procedimientos Almacenados)](docs/DOCUMENTO_TECNICO.md#2-modelo-de-datos-y-programación-sql)
+* [Especificación de APIs RESTful](docs/DOCUMENTO_TECNICO.md#3-especificación-de-apis-restful)
+* [Estrategia de Pruebas Automatizadas](docs/DOCUMENTO_TECNICO.md#4-estrategia-de-pruebas-automatizadas-pytest)
+
+## Colección de Pruebas (Insomnia)
+
+Puedes importar la colección lista para probar todos los endpoints a través del API Gateway (`http://localhost:8000`) desde: [Insomnia_2026-12-02-23-05-23.yaml](Insomnia_2026-12-02-23-05-23.yaml).
+
+### Métodos implementados en la colección
+
+#### Microservicio de Estudiantes (`/api/v1/estudiantes`)
+| Método | Endpoint / Parámetros | Descripción | Código esperado |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/estudiantes` | Registrar estudiante | `201 Created` |
+| `GET` | `/api/v1/estudiantes` | Listar todos los estudiantes | `200 OK` |
+| `GET` | `/api/v1/estudiantes?carrera=Ingeniería de Sistemas&limit=10&offset=0` | Listar filtrando por carrera y paginación | `200 OK` |
+| `GET` | `/api/v1/estudiantes?search=Quispe` | Búsqueda general de estudiantes | `200 OK` |
+| `GET` | `/api/v1/estudiantes/1` | Consultar estudiante por ID | `200 OK` |
+| `PUT` | `/api/v1/estudiantes/1` | Actualizar estudiante | `200 OK` |
+| `DELETE` | `/api/v1/estudiantes/1` | Eliminar estudiante | `204 No Content` |
+
+#### Microservicio de Cursos (`/api/v1/cursos`)
+| Método | Endpoint / Parámetros | Descripción | Código esperado |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/cursos` | Registrar curso | `201 Created` |
+| `GET` | `/api/v1/cursos` | Listar todos los cursos | `200 OK` |
+| `GET` | `/api/v1/cursos?docente=Mendoza` | Listar filtrando por docente | `200 OK` |
+| `GET` | `/api/v1/cursos?search=Arquitectura&limit=10&offset=0` | Búsqueda general de cursos y paginación | `200 OK` |
+| `GET` | `/api/v1/cursos/1` | Consultar curso por ID | `200 OK` |
+| `PUT` | `/api/v1/cursos/1` | Actualizar curso | `200 OK` |
+| `DELETE` | `/api/v1/cursos/1` | Eliminar curso | `204 No Content` |
