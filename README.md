@@ -14,7 +14,15 @@ Solución backend con arquitectura de microservicios desarrollada en **Python + 
 * Docker Desktop (opcional, recomendado para levantar PostgreSQL y los 3 servicios con un comando)
 * Visual Studio Code y Git
 
-## Ejecución rápida local (sin Docker)
+## Ejecución completa con Docker + PostgreSQL (Procedimientos Almacenados)
+
+```powershell
+docker compose up --build
+```
+
+Al iniciar, PostgreSQL ejecuta automáticamente `estudiantes_service/db/init.sql` y `cursos_service/db/init.sql`, creando las tablas, índices optimizados, procedimientos almacenados (`CALL sp_*`) y funciones de consulta (`fn_*`).
+
+## Ejecución local (sin Docker)
 
 1. Activar el entorno virtual e instalar dependencias:
    ```powershell
@@ -39,14 +47,6 @@ Solución backend con arquitectura de microservicios desarrollada en **Python + 
    cd api_gateway
    uvicorn gateway_api.main:app --reload --port 8000
    ```
-
-## Ejecución completa con Docker + PostgreSQL (Procedimientos Almacenados)
-
-```powershell
-docker compose up --build
-```
-
-Al iniciar, PostgreSQL ejecuta automáticamente `estudiantes_service/db/init.sql` y `cursos_service/db/init.sql`, creando las tablas, índices optimizados, procedimientos almacenados (`CALL sp_*`) y funciones de consulta (`fn_*`).
 
 ## Documentación interactiva (Swagger / OpenAPI)
 
